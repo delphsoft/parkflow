@@ -5,13 +5,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  @apply bg-slate-50 text-slate-900 font-sans antialiased;
 }
 
 * {
-  @apply border-slate-800;
+  @apply border-slate-200;
 }

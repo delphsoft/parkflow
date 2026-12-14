@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ParkFlow - Sistema ANPR para Estacionamientos",
-  description: "Control de acceso, pagos y reservas inteligentes para estacionamientos en Argentina",
+  title: "ParkFlow - Reserva de Estacionamiento",
+  description: "Encontrá, reservá y pagá tu lugar de estacionamiento fácilmente",
 };
 
 export default function RootLayout({
