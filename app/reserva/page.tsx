@@ -3,64 +3,54 @@
 import { useState } from "react";
 import Link from "next/link";
 
-type Spot = {
-  id: string;
-  zone: string;
-  available: boolean;
-};
-
 const zones = [
-  { id: "cubierta-a", name: "Cubierta A", spots: 20 },
-  { id: "cubierta-b", name: "Cubierta B", spots: 15 },
-  { id: "descubierta", name: "Descubierta", spots: 40 },
+  { id: "a", name: "Bloque A", spots: 12 },
+  { id: "b", name: "Bloque B", spots: 16 },
+  { id: "c", name: "Bloque C", spots: 10 },
 ];
 
-function generateSpots(zoneId: string, count: number): Spot[] {
+type Spot = { id: string; available: boolean; selected: boolean };
+
+function generateSpots(count: number): Spot[] {
   return Array.from({ length: count }, (_, i) => ({
-    id: `${zoneId}-${i + 1}`,
-    zone: zoneId,
-    available: Math.random() > 0.35,
+    id: `${i + 1}`,
+    available: Math.random() > 0.4,
+    selected: false,
   }));
 }
 
 export default function ReservaPage() {
-  const [selectedZone, setSelectedZone] = useState(zones[0].id);
-  const [selectedSpot, setSelectedSpot] = useState<string | null>(null);
-  const [confirmed, setConfirmed] = useState(false);
+  const [zone, setZone] = useState(zones[1].id);
+  const [spots, setSpots] = useState<Spot[]>(generateSpots(16));
+  const [selected, setSelected] = useState<string | null>(null);
   const [plate, setPlate] = useState("");
-  const [hours, setHours] = useState(2);
+  const [confirmed, setConfirmed] = useState(false);
 
-  const currentSpots = generateSpots(selectedZone, zones.find((z) => z.id === selectedZone)?.spots || 20);
+  const selectSpot = (id: string) => {
+    if (!spots.find(s => s.id === id)?.available) return;
+    setSelected(id);
+  };
 
-  const handleConfirm = () => {
-    if (selectedSpot && plate.trim()) {
-      setConfirmed(true);
-    }
+  const confirm = () => {
+    if (selected && plate.trim()) setConfirmed(true);
   };
 
   if (confirmed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 p-4">
-        <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-3xl">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
+        <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-accent-600">
             ✓
           </div>
-          <h2 className="mb-2 text-2xl font-bold">Reserva confirmada</h2>
-          <p className="mb-6 text-slate-400">
-            Tu lugar está guardado. Mostrá este código al ingresar.
+          <h2 className="mb-2 text-2xl font-bold text-slate-900">Reserva confirmada</h2>
+          <p className="mb-6 text-slate-500">Tu lugar está guardado. Mostrá este código al ingresar.</p>
+          <div className="mb-6 rounded-2xl bg-slate-50 py-4 font-mono text-xl tracking-wider text-slate-900">
+            PF-{Math.random().toString(36).slice(2, 8).toUpperCase()}
+          </div>
+          <p className="mb-6 text-sm text-slate-600">
+            Patente <span className="font-semibold">{plate.toUpperCase()}</span> · Plaza <span className="font-semibold">{selected}</span>
           </p>
-          <div className="mb-6 rounded-xl bg-slate-950 p-4 font-mono text-lg tracking-wider">
-            PF-{Math.random().toString(36).substring(2, 8).toUpperCase()}
-          </div>
-          <div className="mb-6 space-y-1 text-sm text-slate-300">
-            <p>Patente: <span className="font-medium">{plate.toUpperCase()}</span></p>
-            <p>Plaza: <span className="font-medium">{selectedSpot}</span></p>
-            <p>Duración: <span className="font-medium">{hours} horas</span></p>
-          </div>
-          <Link
-            href="/"
-            className="inline-block rounded-lg bg-emerald-500 px-6 py-2.5 text-sm font-medium text-slate-950 hover:bg-emerald-400"
-          >
+          <Link href="/" className="inline-block rounded-xl bg-primary-500 px-6 py-3 text-sm font-medium text-white hover:bg-primary-600">
             Volver al inicio
           </Link>
         </div>
@@ -69,127 +59,91 @@ export default function ReservaPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center bg-slate-950 p-4 pt-8">
-      <div className="w-full max-w-md">
-        {/* Header mobile */}
-        <div className="mb-6 flex items-center justify-between">
-          <Link href="/" className="text-sm text-slate-400 hover:text-white">
-            ← ParkFlow
-          </Link>
-          <span className="text-xs text-emerald-400">Reservar lugar</span>
+    <div className="min-h-screen bg-slate-50">
+      {/* Mobile header */}
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+        <Link href="/" className="text-sm text-slate-500">←</Link>
+        <h1 className="text-base font-semibold text-slate-900">Elegí tu plaza</h1>
+        <span className="text-xs text-slate-400">2/3</span>
+      </div>
+
+      <div className="mx-auto max-w-md px-4 py-6">
+        {/* Zone tabs */}
+        <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
+          {zones.map((z) => (
+            <button
+              key={z.id}
+              onClick={() => {
+                setZone(z.id);
+                setSpots(generateSpots(z.spots));
+                setSelected(null);
+              }}
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
+                zone === z.id
+                  ? "bg-primary-500 text-white"
+                  : "bg-white text-slate-600 border border-slate-200"
+              }`}
+            >
+              {z.name}
+            </button>
+          ))}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-          <h1 className="mb-1 text-xl font-bold">Guardá tu plaza</h1>
-          <p className="mb-6 text-sm text-slate-400">Seleccioná zona y lugar disponible</p>
-
-          {/* Zone selector */}
-          <div className="mb-6">
-            <label className="mb-2 block text-xs font-medium text-slate-400">Zona</label>
-            <div className="grid grid-cols-3 gap-2">
-              {zones.map((z) => (
-                <button
-                  key={z.id}
-                  onClick={() => {
-                    setSelectedZone(z.id);
-                    setSelectedSpot(null);
-                  }}
-                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition ${
-                    selectedZone === z.id
-                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-400"
-                      : "border-slate-700 text-slate-300 hover:border-slate-600"
-                  }`}
-                >
-                  {z.name}
-                </button>
-              ))}
-            </div>
+        {/* Visual spots (isometric-inspired grid) */}
+        <div className="mb-6 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-sm font-medium text-slate-700">Bloque {zone.toUpperCase()}</span>
+            <span className="text-xs text-slate-500">
+              {spots.filter(s => s.available).length} disponibles
+            </span>
           </div>
-
-          {/* Spots visual */}
-          <div className="mb-6">
-            <label className="mb-2 block text-xs font-medium text-slate-400">Plazas disponibles</label>
-            <div className="grid grid-cols-5 gap-2">
-              {currentSpots.slice(0, 20).map((spot) => (
-                <button
-                  key={spot.id}
-                  disabled={!spot.available}
-                  onClick={() => setSelectedSpot(spot.id)}
-                  className={`flex h-10 items-center justify-center rounded-md text-[10px] font-medium transition ${
-                    !spot.available
-                      ? "bg-slate-800 text-slate-600 cursor-not-allowed"
-                      : selectedSpot === spot.id
-                      ? "bg-emerald-500 text-slate-950"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  {spot.id.split("-")[1]}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-[11px] text-slate-500">
-              Verde = disponible · Gris = ocupada
-            </p>
-          </div>
-
-          {/* Form */}
-          <div className="space-y-4">
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-400">Patente</label>
-              <input
-                type="text"
-                value={plate}
-                onChange={(e) => setPlate(e.target.value)}
-                placeholder="AA 123 BB"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm uppercase placeholder:normal-case placeholder:text-slate-600"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-400">Horas</label>
-              <select
-                value={hours}
-                onChange={(e) => setHours(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm"
+          <div className="grid grid-cols-4 gap-2.5">
+            {spots.map((spot) => (
+              <button
+                key={spot.id}
+                disabled={!spot.available}
+                onClick={() => selectSpot(spot.id)}
+                className={`flex h-14 items-center justify-center rounded-xl text-xs font-medium transition ${
+                  !spot.available
+                    ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                    : selected === spot.id
+                    ? "bg-accent-500 text-white shadow-sm"
+                    : "bg-white text-slate-700 border border-slate-200 hover:border-primary-400"
+                }`}
               >
-                {[1, 2, 3, 4, 6, 8, 12].map((h) => (
-                  <option key={h} value={h}>
-                    {h} {h === 1 ? "hora" : "horas"}
-                  </option>
-                ))}
-              </select>
-            </div>
+                {spot.id}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Form */}
+        <div className="space-y-4 rounded-2xl bg-white p-5 shadow-sm">
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-slate-500">Patente</label>
+            <input
+              type="text"
+              value={plate}
+              onChange={(e) => setPlate(e.target.value)}
+              placeholder="AA 123 BB"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm uppercase placeholder:normal-case placeholder:text-slate-400 focus:border-primary-500 focus:outline-none"
+            />
           </div>
 
-          {/* Summary */}
-          {selectedSpot && (
-            <div className="mt-6 rounded-lg bg-slate-950 p-4 text-sm">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Plaza</span>
-                <span className="font-medium">{selectedSpot}</span>
-              </div>
-              <div className="mt-1 flex justify-between">
-                <span className="text-slate-400">Zona</span>
-                <span>{zones.find((z) => z.id === selectedZone)?.name}</span>
-              </div>
-              <div className="mt-1 flex justify-between">
-                <span className="text-slate-400">Estimado</span>
-                <span className="text-emerald-400">${(hours * 800).toLocaleString("es-AR")}</span>
-              </div>
+          {selected && (
+            <div className="rounded-xl bg-green-50 px-4 py-3 text-sm text-accent-700">
+              Plaza <span className="font-semibold">{selected}</span> seleccionada
             </div>
           )}
 
           <button
-            onClick={handleConfirm}
-            disabled={!selectedSpot || !plate.trim()}
-            className="mt-6 w-full rounded-lg bg-emerald-500 py-3 text-sm font-medium text-slate-950 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50 transition"
+            onClick={confirm}
+            disabled={!selected || !plate.trim()}
+            className="w-full rounded-xl bg-accent-500 py-3.5 text-sm font-semibold text-white hover:bg-accent-600 disabled:opacity-40 disabled:cursor-not-allowed transition"
           >
-            Confirmar reserva
+            Continuar con plaza {selected || ""}
           </button>
         </div>
-
-        <p className="mt-4 text-center text-[11px] text-slate-600">
-          Estilo Parkirun · Reserva tu lugar desde el celular
-        </p>
       </div>
     </div>
   );
