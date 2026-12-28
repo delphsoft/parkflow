@@ -5,6 +5,7 @@ const links = [
   { to: "/usuario", label: "Usuario" },
   { to: "/playa", label: "Playa" },
   { to: "/arquitectura", label: "Arquitectura" },
+  { to: "/senaletica", label: "Señales" },
 ] as const;
 
 export function ProductNav() {

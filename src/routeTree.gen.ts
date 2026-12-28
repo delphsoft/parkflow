@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArquitecturaRouteImport } from './routes/arquitectura'
+import { Route as InstalacionRouteImport } from './routes/instalacion'
 import { Route as PlayaRouteImport } from './routes/playa'
+import { Route as PropuestaRouteImport } from './routes/propuesta'
+import { Route as SenaleticaRouteImport } from './routes/senaletica'
 import { Route as UsuarioRouteImport } from './routes/usuario'
 import { Route as UsuarioIndexRouteImport } from './routes/usuario/index'
 import { Route as UsuarioAvisosRouteImport } from './routes/usuario/avisos'
@@ -30,9 +33,24 @@ const ArquitecturaRoute = ArquitecturaRouteImport.update({
   path: '/arquitectura',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstalacionRoute = InstalacionRouteImport.update({
+  id: '/instalacion',
+  path: '/instalacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlayaRoute = PlayaRouteImport.update({
   id: '/playa',
   path: '/playa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropuestaRoute = PropuestaRouteImport.update({
+  id: '/propuesta',
+  path: '/propuesta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SenaleticaRoute = SenaleticaRouteImport.update({
+  id: '/senaletica',
+  path: '/senaletica',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UsuarioRoute = UsuarioRouteImport.update({
@@ -74,7 +92,10 @@ const UsuarioSesionRoute = UsuarioSesionRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arquitectura': typeof ArquitecturaRoute
+  '/instalacion': typeof InstalacionRoute
   '/playa': typeof PlayaRoute
+  '/propuesta': typeof PropuestaRoute
+  '/senaletica': typeof SenaleticaRoute
   '/usuario': typeof UsuarioRouteWithChildren
   '/usuario/avisos': typeof UsuarioAvisosRoute
   '/usuario/mapa': typeof UsuarioMapaRoute
@@ -86,7 +107,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arquitectura': typeof ArquitecturaRoute
+  '/instalacion': typeof InstalacionRoute
   '/playa': typeof PlayaRoute
+  '/propuesta': typeof PropuestaRoute
+  '/senaletica': typeof SenaleticaRoute
   '/usuario/avisos': typeof UsuarioAvisosRoute
   '/usuario/mapa': typeof UsuarioMapaRoute
   '/usuario/perfil': typeof UsuarioPerfilRoute
@@ -98,7 +122,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arquitectura': typeof ArquitecturaRoute
+  '/instalacion': typeof InstalacionRoute
   '/playa': typeof PlayaRoute
+  '/propuesta': typeof PropuestaRoute
+  '/senaletica': typeof SenaleticaRoute
   '/usuario': typeof UsuarioRouteWithChildren
   '/usuario/avisos': typeof UsuarioAvisosRoute
   '/usuario/mapa': typeof UsuarioMapaRoute
@@ -112,7 +139,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/arquitectura'
+    | '/instalacion'
     | '/playa'
+    | '/propuesta'
+    | '/senaletica'
     | '/usuario'
     | '/usuario/avisos'
     | '/usuario/mapa'
@@ -124,7 +154,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/arquitectura'
+    | '/instalacion'
     | '/playa'
+    | '/propuesta'
+    | '/senaletica'
     | '/usuario/avisos'
     | '/usuario/mapa'
     | '/usuario/perfil'
@@ -135,7 +168,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/arquitectura'
+    | '/instalacion'
     | '/playa'
+    | '/propuesta'
+    | '/senaletica'
     | '/usuario'
     | '/usuario/avisos'
     | '/usuario/mapa'
@@ -148,7 +184,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArquitecturaRoute: typeof ArquitecturaRoute
+  InstalacionRoute: typeof InstalacionRoute
   PlayaRoute: typeof PlayaRoute
+  PropuestaRoute: typeof PropuestaRoute
+  SenaleticaRoute: typeof SenaleticaRoute
   UsuarioRoute: typeof UsuarioRouteWithChildren
 }
 
@@ -168,11 +207,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArquitecturaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instalacion': {
+      id: '/instalacion'
+      path: '/instalacion'
+      fullPath: '/instalacion'
+      preLoaderRoute: typeof InstalacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/playa': {
       id: '/playa'
       path: '/playa'
       fullPath: '/playa'
       preLoaderRoute: typeof PlayaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propuesta': {
+      id: '/propuesta'
+      path: '/propuesta'
+      fullPath: '/propuesta'
+      preLoaderRoute: typeof PropuestaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senaletica': {
+      id: '/senaletica'
+      path: '/senaletica'
+      fullPath: '/senaletica'
+      preLoaderRoute: typeof SenaleticaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/usuario': {
@@ -251,7 +311,10 @@ const UsuarioRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArquitecturaRoute: ArquitecturaRoute,
+  InstalacionRoute: InstalacionRoute,
   PlayaRoute: PlayaRoute,
+  PropuestaRoute: PropuestaRoute,
+  SenaleticaRoute: SenaleticaRoute,
   UsuarioRoute: UsuarioRouteWithChildren,
 }
 export const routeTree = rootRouteImport

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Camera, Radio } from "lucide-react";
 import { ProductNav } from "@/components/product-nav";
 import { cameraById, cameras, dueFor, useAnpr } from "@/lib/anpr";
@@ -85,6 +85,9 @@ function Playa() {
             Leer patente
           </button>
         </div>
+        <Link to="/instalacion" className="mt-3 inline-flex text-sm font-extrabold">
+          Cómo se instala esta cámara →
+        </Link>
       </div>
 
       {stay && due ? (
